@@ -48,6 +48,7 @@ def main() -> None:
             handle.write(line + "\n")
             handle.flush()
             os.fsync(handle.fileno())
+        os.chmod(temp_name, 0o644)  # mkstemp is 0600; grader reads as another user
         os.replace(temp_name, destination)
     except BaseException:
         try:
